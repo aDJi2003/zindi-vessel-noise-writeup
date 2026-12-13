@@ -19,6 +19,7 @@ backgrounds) and failures (overlap with ambient, unseen vessels, an unexplained 
 |---|---|
 | `notebook/vessel_noise_kaggle.py` / `.ipynb` | Full pipeline: SA data loading, VTUAD download + 2-s Hann band conversion, simulator, model, training, test inference. Same code in both files. |
 | `notebook/vessel_noise_2gpu.py` / `.ipynb` | Launcher: two training processes in parallel on Kaggle "GPU T4 x2", averaged submission. |
+| `tools/vtuad_background_bands.py` | Converts the 16 VTUAD background recordings to the band-power files the notebook reads. |
 | `writeup/make_figures.py` | Reproduces all figures and numbers of the write-up (`writeup/figs`, `writeup/numbers.json`). |
 | `writeup/holdout_check.py` | Period hold-out check (Table 2): the sim10 model (trained on training periods only), scored on training vs validation periods (`writeup/holdout.json`). |
 | `writeup/build_pdf.py` | Builds `writeup/writeup.pdf` from the figures and numbers. |
@@ -33,12 +34,17 @@ hold-out check (`model_seed42_sim10.zip`, 8 layers).
 
 * **SA backgrounds** — `South_African_Real_Acoustics.zip` and `Test.csv` from the challenge Data tab, under the challenge
   data-use terms. Not included in this repository.
-* **VTUAD v1.3.2** — Zenodo record 23037895, doi:10.5281/zenodo.23037895, CC BY 4.0; upstream Ocean Networks
-  Canada (doi:10.17616/R3RW43). Files used: `vtuad_strict_wav_vessel.zip` (three parts, 487 vessel-labelled clips used as
-  vessels) and `vtuad_strict_wav_background.zip` (16 recordings, used as uncounted ambient additions). The notebook downloads
-  them automatically if the pre-computed band files (`vtuad_bands/`) are not provided, and converts them with the starter
-  notebook's method: non-overlapping 2-s segments, mean removed, Hann one-sided periodogram, sum over each deci-decade band,
-  linear averaging. No absolute calibration is used.
+* **VTUAD v1.3.2** — Zenodo record 23037895, doi:10.5281/zenodo.23037895, CC BY 4.0; upstream data Ocean Networks
+  Canada hydrophones, AIS-labelled. Files used: `vtuad_strict_wav_vessel.zip` (three byte-split parts, 487 vessel-labelled
+  clips used as vessels) and `vtuad_strict_wav_background.zip` (16 recordings, used as uncounted ambient additions), plus
+  `registry_anonymized.csv`. Both are converted with the starter notebook's method: non-overlapping 2-s segments, mean
+  removed, Hann one-sided periodogram, sum over each deci-decade band, linear averaging; no absolute calibration.
+  * Vessel archive: the notebook downloads and converts it itself when `vtuad_bands/` is not provided.
+  * Background recordings: convert them once with `python tools/vtuad_background_bands.py --zip vtuad_strict_wav_background.zip
+    --registry registry_anonymized.csv --out vtuad_bands` (download commands in the script header) and add `vtuad_bands/` to
+    the notebook inputs. The output is bit-identical to the files used for training (checked for all 16 recordings).
+  * The final models use subsets: vessels `SIM['ref_pool']` (22 vessels, 23 clips) and ambient recordings `SIM['d_pool']`
+    (9 recordings); the clip numbers are in the notebook's simulator presets. No VTUAD file is redistributed here.
 
 ## Reproducing
 
