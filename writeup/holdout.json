@@ -1,0 +1,26 @@
+{
+ "sim10 (trained on training periods only)": {
+  "rmse_seen_periods": 0.008802155032753944,
+  "rmse_unseen_periods": 0.009284527972340584,
+  "diff_ci90": [
+   -0.0008022056426852942,
+   0.001700983243063092
+  ],
+  "n_seen": 8000,
+  "n_unseen": 8000,
+  "clusters_seen": 362,
+  "clusters_unseen": 103
+ },
+ "sim18 (final, trained on all periods)": {
+  "rmse_seen_periods": 0.004688032902777195,
+  "rmse_unseen_periods": 0.004898997023701668,
+  "diff_ci90": [
+   -0.00026702168397605417,
+   0.0006941694533452392
+  ],
+  "n_seen": 8000,
+  "n_unseen": 8000,
+  "clusters_seen": 359,
+  "clusters_unseen": 102
+ }
+}

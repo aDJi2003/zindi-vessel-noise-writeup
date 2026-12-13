@@ -1,0 +1,10 @@
+*.pt
+*.zip
+*.parquet
+Test.csv
+South_African_Real_Acoustics*
+vtuad_bands/
+__pycache__/
+*.csv
+!writeup/*.csv
+weights/
